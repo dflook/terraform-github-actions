@@ -35,6 +35,7 @@ if workspace_exists "$INPUT_WORKSPACE" <"$STEP_TMP_DIR/terraform_workspace_list.
     echo "Workspace appears to exist, selecting it"
     # shellcheck disable=SC2086
     (cd "$INPUT_PATH" && $TOOL_COMMAND_NAME workspace select -no-color "$INPUT_WORKSPACE")
+    set_output was-existing true
 else
     echo "Workspace does not appear to exist, attempting to create it"
 
@@ -57,12 +58,14 @@ else
             echo "Workspace does exist, selecting it"
             # shellcheck disable=SC2086
             (cd "$INPUT_PATH" && $TOOL_COMMAND_NAME workspace select -no-color "$INPUT_WORKSPACE")
+            set_output was-existing true
         else
             cat "$STEP_TMP_DIR/terraform_workspace_new.stderr"
             cat "$STEP_TMP_DIR/terraform_workspace_new.stdout"
             exit 1
         fi
     else
+        set_output was-existing false
         cat "$STEP_TMP_DIR/terraform_workspace_new.stderr"
         cat "$STEP_TMP_DIR/terraform_workspace_new.stdout"
     fi

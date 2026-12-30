@@ -80,6 +80,14 @@ Creates a new OpenTofu workspace. If the workspace already exists, succeeds with
   - Type: string
   - Optional
 
+## Outputs
+
+* `was-existing`
+
+  Set to 'true' if the workspace already existed, or 'false' if it was created.
+
+  - Type: boolean
+
 ## Environment Variables
 
 * `GITHUB_DOT_COM_TOKEN`

@@ -12,6 +12,7 @@ from inputs.path import path
 from inputs.var_file import var_file
 from inputs.variables import variables
 from inputs.workspace import workspace
+from action import Output
 
 new_workspace = Action(
     'new-workspace',
@@ -29,6 +30,13 @@ new_workspace = Action(
         dataclasses.replace(var_file, available_in=[OpenTofu]),
         backend_config,
         backend_config_file,
+    ],
+    outputs=[
+        Output(
+            name='was-existing',
+            type='boolean',
+            description="Set to 'true' if the workspace already existed, or 'false' if it was created.",
+        )
     ],
     environment_variables=[
         GITHUB_DOT_COM_TOKEN,
