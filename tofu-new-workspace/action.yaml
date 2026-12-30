@@ -32,6 +32,10 @@ inputs:
     required: false
     default: ""
 
+outputs:
+  was-existing:
+    description: Set to 'true' if the workspace already existed, or 'false' if it was created.
+
 runs:
   env:
     OPENTOFU: true

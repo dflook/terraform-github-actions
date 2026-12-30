@@ -19,6 +19,7 @@ import os
 import sys
 from pathlib import Path
 
+from github_actions.commands import output
 from terraform.cloud import delete_workspace, get_workspaces, new_workspace, CloudException
 from terraform.module import load_module, get_remote_backend_config, get_cloud_config
 
@@ -78,8 +79,9 @@ def main() -> None:
         workspace_name = sys.argv[2]
 
         if sys.argv[1] == 'new':
-            new_workspace(backend_config, workspace_name)
-            sys.stdout.write(f'Created remote workspace {workspace_name}\n')
+            created = new_workspace(backend_config, workspace_name)
+            output('was-existing', 'false' if created else 'true')
+            sys.stdout.write(f'{"Created" if created else "Selected"} remote workspace {workspace_name}\n')
 
         elif sys.argv[1] == 'delete':
             delete_workspace(backend_config, sys.argv[2])

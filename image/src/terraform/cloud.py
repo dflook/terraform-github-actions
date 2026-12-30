@@ -117,13 +117,13 @@ def get_workspaces(backend_config: BackendConfig) -> Iterable[Workspace]:
                 yield workspace
 
 
-def new_workspace(backend_config: BackendConfig, workspace_name: str) -> None:
+def new_workspace(backend_config: BackendConfig, workspace_name: str) -> bool:
     """
     Create a new terraform cloud workspace.
 
     :param backend_config: Configuration for the backend to create the workspace in.
     :param workspace_name: The name of the workspace to create.
-    :return: The new workspace.
+    :return: True if a workspace was created, False if it already existed.
     """
 
     full_workspace_name = get_full_workspace_name(backend_config, workspace_name)
@@ -163,12 +163,12 @@ def new_workspace(backend_config: BackendConfig, workspace_name: str) -> None:
 
             if 'tags' not in backend_config['workspaces']:
                 # We are done, the workspace exists
-                return None
+                return False
 
             # For a cloud workspace, check the tags match
             if get_workspace(backend_config, workspace_name):
                 # It has the correct tags
-                return None
+                return False
 
             raise CloudException(
                 f'A workspace with the name {workspace_name!r} already exists, but without the correct tags. You must manually migrate this workspace by adding the correct tags.',
@@ -191,6 +191,8 @@ def new_workspace(backend_config: BackendConfig, workspace_name: str) -> None:
                 } for tag in sorted(backend_config['workspaces']['tags'])]
             }
         )
+
+    return True
 
 
 def delete_workspace(backend_config: BackendConfig, workspace_name: str) -> None:
